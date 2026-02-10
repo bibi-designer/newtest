@@ -20,4 +20,13 @@ export { default as Footer } from './Footer';
 export type { FooterProps, FooterPlatform, LinkGroup } from './Footer';
 
 export { default as CardGridIcon } from './CardGridIcon';
-export type { CardGridIconProps, CardGridIconPlatform, CardItem } from './CardGridIcon';
+export type { CardGridIconProps, CardGridIconPlatform, CardItem, CardDirection, HeadingAlign } from './CardGridIcon';
+
+export { default as Hero } from './Hero';
+export type { HeroProps, HeroVariant } from './Hero';
+
+export { default as Section } from './Section';
+export type { SectionProps, SectionPadding } from './Section';
+
+export { default as PanelImageDouble } from './PanelImageDouble';
+export type { PanelImageDoubleProps, PanelGap, PanelType, ImageAspectRatio } from './PanelImageDouble';

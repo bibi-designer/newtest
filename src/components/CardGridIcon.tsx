@@ -2,6 +2,8 @@ import { type ReactNode } from 'react';
 import clsx from 'clsx';
 
 export type CardGridIconPlatform = 'desktop' | 'mobile';
+export type CardDirection = 'vertical' | 'horizontal';
+export type HeadingAlign = 'center' | 'start';
 
 export interface CardItem {
   /** 카드 제목 */
@@ -21,6 +23,10 @@ export interface CardGridIconProps {
   subheading?: string;
   /** 카드 데이터 */
   cards?: CardItem[];
+  /** 카드 방향: vertical(기본) | horizontal */
+  cardDirection?: CardDirection;
+  /** 헤딩 정렬: center(기본) | start */
+  headingAlign?: HeadingAlign;
   /** 추가 클래스 */
   className?: string;
 }
@@ -57,30 +63,42 @@ export default function CardGridIcon({
   heading = 'Lookscout is all about helping your coaches',
   subheading = 'Organize across all apps by hand? Meet Lookscout.',
   cards = defaultCards,
+  cardDirection = 'vertical',
+  headingAlign = 'center',
   className,
 }: CardGridIconProps) {
   const isMobile = platform === 'mobile';
+  const isHorizontal = cardDirection === 'horizontal';
+  const isStart = headingAlign === 'start';
 
   return (
     <section
       className={clsx(
-        'flex flex-col items-center gap-[var(--sds-size-space-1600)]',
-        'p-[var(--sds-size-space-2000)]',
+        'flex flex-col gap-[var(--sds-size-space-1200)]',
+        isStart ? 'items-stretch' : 'items-center',
+        'py-[var(--sds-size-space-1200)] px-[var(--sds-size-space-800)]',
         'bg-[var(--sds-color-background-default-default)]',
-        isMobile && 'w-[375px] p-[var(--sds-size-space-800)]',
+        isMobile && 'w-[375px]',
         className,
       )}
     >
       {/* 헤딩 영역 */}
-      <div className="flex flex-col items-center gap-[var(--sds-size-space-400)] text-center max-w-[768px]">
+      <div
+        className={clsx(
+          'flex flex-col gap-[var(--sds-size-space-400)]',
+          isStart ? 'items-start text-left' : 'items-center text-center',
+          !isStart && 'max-w-[768px]',
+        )}
+      >
         <h2
           className={clsx(
-            "font-[family-name:var(--sds-typography-body-font-family,'Inter',sans-serif)]",
-            'font-[var(--sds-typography-body-font-weight-strong)]',
+            "font-[family-name:var(--sds-typography-heading-font-family,'Inter',sans-serif)]",
+            'font-[var(--sds-typography-heading-font-weight)]',
             isMobile
               ? 'text-[length:var(--sds-typography-heading-size-base)]'
-              : 'text-[length:var(--sds-typography-subtitle-size-base)]',
+              : 'text-[length:var(--sds-typography-heading-size-base)]',
             'leading-[1.2]',
+            'tracking-[-2px]',
             'text-[color:var(--sds-color-text-default-default)]',
           )}
         >
@@ -88,10 +106,10 @@ export default function CardGridIcon({
         </h2>
         <p
           className={clsx(
-            "font-[family-name:var(--sds-typography-body-font-family,'Inter',sans-serif)]",
-            'font-[var(--sds-typography-body-font-weight-regular)]',
-            'text-[length:var(--sds-typography-body-size-medium)]',
-            'leading-[1.4]',
+            "font-[family-name:var(--sds-typography-subheading-font-family,'Inter',sans-serif)]",
+            'font-[var(--sds-typography-subheading-font-weight)]',
+            'text-[length:var(--sds-typography-subheading-size-medium)]',
+            'leading-[1.2]',
             'text-[color:var(--sds-color-text-default-secondary)]',
           )}
         >
@@ -102,16 +120,18 @@ export default function CardGridIcon({
       {/* 카드 그리드 */}
       <div
         className={clsx(
-          'grid gap-[var(--sds-size-space-800)]',
-          isMobile ? 'grid-cols-1' : 'grid-cols-3',
-          'w-full max-w-[1120px]',
+          'grid w-full',
+          isMobile ? 'grid-cols-1 gap-[var(--sds-size-space-800)]' : 'grid-cols-3 gap-[var(--sds-size-space-1200)]',
+          'max-w-[1120px]',
+          !isStart && 'mx-auto',
         )}
       >
         {cards.map((card, idx) => (
           <div
             key={idx}
             className={clsx(
-              'flex flex-col items-start gap-[var(--sds-size-space-400)]',
+              'flex items-start gap-[var(--sds-size-space-400)]',
+              isHorizontal ? 'flex-row' : 'flex-col',
               'p-[var(--sds-size-space-200)]',
             )}
           >
@@ -120,8 +140,7 @@ export default function CardGridIcon({
               className={clsx(
                 'size-12 shrink-0 flex items-center justify-center',
                 'rounded-[var(--sds-size-radius-200)]',
-                'bg-[var(--sds-color-background-brand-tertiary)]',
-                'text-[color:var(--sds-color-icon-brand-on-brand-secondary)]',
+                'text-[color:var(--sds-color-icon-default-default)]',
               )}
             >
               {card.icon ?? <DefaultGridIcon />}
@@ -131,10 +150,10 @@ export default function CardGridIcon({
             <div className="flex flex-col gap-[var(--sds-size-space-200)]">
               <h3
                 className={clsx(
-                  "font-[family-name:var(--sds-typography-body-font-family,'Inter',sans-serif)]",
-                  'font-[var(--sds-typography-body-font-weight-strong)]',
-                  'text-[length:var(--sds-typography-heading-size-base)]',
-                  'leading-[1.3]',
+                  "font-[family-name:var(--sds-typography-heading-font-family,'Inter',sans-serif)]",
+                  'font-[var(--sds-typography-heading-font-weight)]',
+                  'text-[length:var(--sds-typography-body-size-medium)]',
+                  'leading-[1.4]',
                   'text-[color:var(--sds-color-text-default-default)]',
                 )}
               >
