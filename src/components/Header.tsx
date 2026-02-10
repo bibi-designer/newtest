@@ -24,6 +24,10 @@ export interface HeaderProps {
   onSignIn?: () => void;
   /** Register 클릭 */
   onRegister?: () => void;
+  /** Sign In 버튼 텍스트 */
+  signInLabel?: string;
+  /** Register 버튼 텍스트 */
+  registerLabel?: string;
   /** 추가 클래스 */
   className?: string;
 }
@@ -45,6 +49,8 @@ export default function Header({
   logo,
   onSignIn,
   onRegister,
+  signInLabel = 'Sign in',
+  registerLabel = 'Register',
   className,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -58,6 +64,8 @@ export default function Header({
         logo={logo}
         onSignIn={onSignIn}
         onRegister={onRegister}
+        signInLabel={signInLabel}
+        registerLabel={registerLabel}
         isOpen={mobileOpen}
         onToggle={() => setMobileOpen(!mobileOpen)}
         className={className}
@@ -71,8 +79,8 @@ export default function Header({
         'bg-[var(--sds-color-background-default-default)]',
         'border-b border-[var(--sds-color-border-default-default)]',
         'border-[length:var(--sds-size-stroke-border)]',
-        'flex flex-wrap items-center gap-[var(--sds-size-space-600)]',
-        'p-[var(--sds-size-space-800)]',
+        'flex items-center gap-[var(--sds-size-space-600)]',
+        'px-[var(--sds-size-space-600)] py-[var(--sds-size-space-400)]',
         'w-full',
         className,
       )}
@@ -83,12 +91,13 @@ export default function Header({
       </div>
 
       {/* 네비게이션 */}
-      <nav className="flex flex-1 flex-wrap items-center justify-end gap-[var(--sds-size-space-200)]">
+      <nav className="flex flex-1 items-center justify-end gap-[var(--sds-size-space-200)]">
         {navItems.map((item) => (
           <button
             key={item.label}
             onClick={() => onNavClick?.(item)}
             className={clsx(
+              'whitespace-nowrap',
               'px-[var(--sds-size-space-200)] py-[var(--sds-size-space-200)]',
               'rounded-[var(--sds-size-radius-200)]',
               "font-[family-name:var(--sds-typography-body-font-family,'Inter',sans-serif)]",
@@ -111,7 +120,7 @@ export default function Header({
           <button
             onClick={onSignIn}
             className={clsx(
-              'flex-1 px-[var(--sds-size-space-200)] py-[var(--sds-size-space-200)]',
+              'whitespace-nowrap px-[var(--sds-size-space-200)] py-[var(--sds-size-space-200)]',
               'bg-[var(--sds-color-background-neutral-tertiary)]',
               'border-[length:var(--sds-size-stroke-border)] border-solid border-[var(--sds-color-border-neutral-secondary)]',
               'rounded-[var(--sds-size-radius-200)]',
@@ -123,12 +132,12 @@ export default function Header({
               'hover:bg-[var(--sds-color-background-neutral-tertiary-hover)]',
             )}
           >
-            Sign in
+            {signInLabel}
           </button>
           <button
             onClick={onRegister}
             className={clsx(
-              'flex-1 px-[var(--sds-size-space-200)] py-[var(--sds-size-space-200)]',
+              'whitespace-nowrap px-[var(--sds-size-space-200)] py-[var(--sds-size-space-200)]',
               'bg-[var(--sds-color-background-brand-default)]',
               'border-[length:var(--sds-size-stroke-border)] border-solid border-[var(--sds-color-border-brand-default)]',
               'rounded-[var(--sds-size-radius-200)]',
@@ -140,7 +149,7 @@ export default function Header({
               'hover:bg-[var(--sds-color-background-brand-hover)]',
             )}
           >
-            Register
+            {registerLabel}
           </button>
         </div>
       )}
@@ -152,6 +161,8 @@ export default function Header({
 interface MobileHeaderProps extends Omit<HeaderProps, 'platform'> {
   isOpen: boolean;
   onToggle: () => void;
+  signInLabel?: string;
+  registerLabel?: string;
 }
 
 function MobileHeader({
@@ -161,6 +172,8 @@ function MobileHeader({
   logo,
   onSignIn,
   onRegister,
+  signInLabel = 'Sign in',
+  registerLabel = 'Register',
   isOpen,
   onToggle,
   className,
@@ -222,7 +235,7 @@ function MobileHeader({
                   'leading-none cursor-pointer',
                 )}
               >
-                Sign in
+                {signInLabel}
               </button>
               <button
                 onClick={onRegister}
@@ -237,7 +250,7 @@ function MobileHeader({
                   'leading-none cursor-pointer',
                 )}
               >
-                Register
+                {registerLabel}
               </button>
             </div>
           )}
